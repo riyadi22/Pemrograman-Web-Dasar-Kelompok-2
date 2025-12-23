@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Penyaluran Minyak Jelantah</title>
+</head>
+<body style="margin:0;padding:0;font-family:Arial,sans-serif;background:#E9F7F4;
+    display:flex;justify-content:center;align-items:center;min-height:100vh;">
+
+    <!-- FORM PENYALURAN MINYAK JELANTAH -->
+    <div style="max-width:600px;width:90%;
+        background:#ffffff;
+        padding:30px;
+        border-radius:20px;
+        box-shadow:0 10px 25px rgba(10,59,58,.25);">
+
+        <!-- HEADER DENGAN LOGO -->
+        <div style="display:flex;align-items:center;justify-content:center;margin-bottom:25px;gap:15px;">
+            <!-- Logo Bulat Kecil -->
+            <div style="width:50px;height:50px;border-radius:50%;overflow:hidden;background:#cdebea;">
+                <img src="assets/img/logosintah.png" style="width:100%;height:100%;object-fit:cover;" alt="Logo">
+            </div>
+            
+            <!-- Judul -->
+            <h3 style="margin:0;color:#0A3B3A;font-size:20px;">
+                Form Penyaluran Minyak Jelantah
+            </h3>
+        </div>
+
+        <!-- Nama -->
+        <label style="display:block;font-weight:600;color:#0A3B3A;margin-bottom:8px;">Nama</label>
+        <input type="text" id="nama"
+            placeholder="Masukkan nama"
+            style="width:100%;padding:12px;margin-bottom:18px;
+            border-radius:10px;border:1px solid #0A3B3A;box-sizing:border-box;">
+
+        <!-- Jumlah Liter -->
+        <label style="display:block;font-weight:600;color:#0A3B3A;margin-bottom:8px;">Jumlah Minyak (Liter)</label>
+        <input type="number" id="liter"
+            placeholder="Contoh: 5"
+            style="width:100%;padding:12px;margin-bottom:18px;
+            border-radius:10px;border:1px solid #0A3B3A;box-sizing:border-box;">
+
+        <!-- Harga -->
+        <label style="display:block;font-weight:600;color:#0A3B3A;margin-bottom:8px;">Harga per Liter</label>
+        <input type="text" value="Rp 1.500" readonly
+            style="width:100%;padding:12px;margin-bottom:25px;
+            border-radius:10px;border:1px solid #0A3B3A;
+            background:#f5f5f5;box-sizing:border-box;">
+
+        <!-- Tombol -->
+        <button onclick="hitungTotal()"
+            style="width:100%;padding:14px;
+            background:#0A3B3A;color:#fff;
+            border:none;border-radius:12px;
+            font-weight:600;font-size:16px;cursor:pointer;">
+            Hitung Total
+        </button>
+
+        <!-- Hasil -->
+        <div id="hasil"
+            style="margin-top:25px;padding:20px;
+            background:#E9F7F4;border-radius:12px;
+            text-align:center;
+            color:#0A3B3A;
+            font-weight:600;
+            display:none;">
+        </div>
+
+        <!-- JAVASCRIPT -->
+        <script>
+            function hitungTotal() {
+                var nama = document.getElementById("nama").value;
+                var liter = document.getElementById("liter").value;
+                var harga = 1500;
+
+                if (nama === "" || liter === "") {
+                    alert("Nama dan jumlah liter wajib diisi!");
+                    return;
+                }
+
+                var total = liter * harga;
+
+                document.getElementById("hasil").style.display = "block";
+                document.getElementById("hasil").innerHTML =
+                    "Terima kasih <b>" + nama + "</b><br><br>" +
+                    "Jumlah minyak: <b>" + liter + " liter</b><br>" +
+                    "Total harga: <b>Rp " + total.toLocaleString("id-ID") + "</b>";
+            }
+        </script>
+    </div>
+
+</body>
+</html>
